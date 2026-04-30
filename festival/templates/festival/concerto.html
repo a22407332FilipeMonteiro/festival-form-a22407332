@@ -8,6 +8,16 @@
         <p><strong>Hora:</strong> {{ concerto.hora }}</p>
         <p><strong>Palco:</strong> {{ concerto.palco }}</p>
         <p><a href="{% url 'editar_concerto' concerto.id %}" class="btn">Editar este concerto</a></p>
+
+        <form method="post" action="{% url 'apagar_concerto' concerto.id %}" style="margin-top: 8px;">
+        {% csrf_token %}
+        <button type="submit" class="btn"
+                onclick="return confirm('Tens a certeza que queres apagar este concerto?');">
+            Apagar concerto
+        </button>
+        </form>
+
+        
     </article>
 
     
